@@ -1,6 +1,16 @@
-```js
 
-const texto = 
+/**
+ * Buscamos el texto que queremos modificar.
+ */
+const texto = document.querySelector("#texto");
+
+
+/**
+ * funcionNegrita()
+ *
+ * Esta función cambia el texto entre negrita
+ * y texto normal.
+ */
 function funcionNegrita() {
 
     if (texto.style.fontWeight == "bold") {
@@ -14,6 +24,12 @@ function funcionNegrita() {
 }
 
 
+/**
+ * funcionCursiva()
+ *
+ * Esta función cambia el texto entre cursiva
+ * y texto normal.
+ */
 function funcionCursiva() {
 
     if (texto.style.fontStyle == "italic") {
@@ -24,7 +40,15 @@ function funcionCursiva() {
         document.querySelector("#btn-cursiva").innerText = "Italic (Activado)";
     }
 
+}
 
+
+/**
+ * funcionSubrayado()
+ *
+ * Esta función cambia el texto entre subrayado
+ * y texto normal.
+ */
 function funcionSubrayado() {
 
     if (texto.style.textDecoration == "underline") {
@@ -38,6 +62,14 @@ function funcionSubrayado() {
 }
 
 
+/**
+ * funcionColor()
+ *
+ * Cambia el color del texto.
+ *
+ * En este caso utilizamos la propiedad style.color
+ * para modificar el color directamente desde JavaScript.
+ */
 function funcionColor() {
 
     if (texto.style.color == "red") {
@@ -51,7 +83,12 @@ function funcionColor() {
 }
 
 
-
+/**
+ * handlerBoton()
+ *
+ * Obtiene el valor de data-formato del botón
+ * y decide qué función ejecutar.
+ */
 function handlerBoton(e) {
 
     const funcionBoton = e.target.dataset.formato;
@@ -75,13 +112,24 @@ function handlerBoton(e) {
             break;
     }
 
+}
 
+
+/**
+ * Asociamos el evento click a los botones
+ * que tienen la clase btn.
+ */
 document
     .querySelectorAll("button.btn")
     .forEach(e => e.addEventListener("click", handlerBoton));
 
 
-
+/**
+ * Editar el texto
+ *
+ * Buscamos el input y detectamos cuando
+ * el usuario escribe.
+ */
 const inputTexto = document.querySelector("#input-texto");
 
 inputTexto.addEventListener("input", function() {
@@ -91,10 +139,17 @@ inputTexto.addEventListener("input", function() {
 });
 
 
+/**
+ * Tamaño del texto
+ *
+ * Guardamos un tamaño inicial.
+ */
 let tamañoTexto = 16;
 
 
-
+/**
+ * Aumentar tamaño
+ */
 document.querySelector("#btn-aumentar").addEventListener("click", function() {
 
     tamañoTexto = tamañoTexto + 2;
@@ -104,7 +159,9 @@ document.querySelector("#btn-aumentar").addEventListener("click", function() {
 });
 
 
-
+/**
+ * Disminuir tamaño
+ */
 document.querySelector("#btn-disminuir").addEventListener("click", function() {
 
     tamañoTexto = tamañoTexto - 2;
@@ -114,10 +171,19 @@ document.querySelector("#btn-disminuir").addEventListener("click", function() {
 });
 
 
+/**
+ * BONUS TRACK
+ *
+ * Cambiar la alineación del texto.
+ *
+ * Utilizamos la propiedad textAlign del style
+ * para modificar la alineación del párrafo.
+ */
 
 
-
-
+/**
+ * Alinear a la izquierda
+ */
 document.querySelector("#btn-izquierda").addEventListener("click", function() {
 
     texto.style.textAlign = "left";
@@ -125,7 +191,9 @@ document.querySelector("#btn-izquierda").addEventListener("click", function() {
 });
 
 
-
+/**
+ * Alinear al centro
+ */
 document.querySelector("#btn-centro").addEventListener("click", function() {
 
     texto.style.textAlign = "center";
@@ -133,10 +201,11 @@ document.querySelector("#btn-centro").addEventListener("click", function() {
 });
 
 
-
+/**
+ * Alinear a la derecha
+ */
 document.querySelector("#btn-derecha").addEventListener("click", function() {
 
     texto.style.textAlign = "right";
 
 });
-```
